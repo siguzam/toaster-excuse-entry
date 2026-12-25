@@ -16,8 +16,12 @@ import sys
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     src = os.path.join(here, "entry.txt")
-    with open(src, "r", encoding="utf-8") as fh:
-        text = fh.read()
+    try:
+        with open(src, "r", encoding="utf-8") as fh:
+            text = fh.read()
+    except FileNotFoundError:
+        print("error: entry.txt is missing", file=sys.stderr)
+        return 1
     line = text.strip()
     if not line:
         raise ValueError("entry.txt is empty")
